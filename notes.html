@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Notes | ZeroVex</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5ff;
+ color:#172554;
+}
+header{
+ background:linear-gradient(135deg,#172554,#4f46e5);
+ color:white;
+ padding:30px 15px;
+ text-align:center;
+}
+header h1{margin:0 0 8px;font-size:28px}
+header p{margin:0;color:#dbeafe}
+.container{max-width:950px;margin:auto;padding:18px}
+h2{margin:20px 0 15px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:14px;
+}
+.card{
+ background:white;
+ border:1px solid #dbeafe;
+ border-radius:15px;
+ padding:22px 12px;
+ text-align:center;
+ cursor:pointer;
+ box-shadow:0 3px 12px #00000010;
+ transition:.2s;
+}
+.card:hover{transform:translateY(-4px);border-color:#6366f1}
+.emoji{font-size:34px}
+.card h3{font-size:16px;margin:10px 0 0}
+button{
+ background:#4f46e5;
+ color:white;
+ border:0;
+ border-radius:9px;
+ padding:11px 16px;
+ cursor:pointer;
+ font-weight:bold;
+}
+button:hover{background:#3730a3}
+.back{background:#475569;margin-bottom:15px}
+.hidden{display:none!important}
+.chapter{
+ background:white;
+ border:1px solid #dbeafe;
+ border-radius:12px;
+ padding:15px;
+ margin:10px 0;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+}
+.chapter strong{font-size:14px;line-height:1.5}
+.material{
+ background:white;
+ padding:17px;
+ border-radius:12px;
+ margin:12px 0;
+ border:1px solid #dbeafe;
+}
+.material h3{margin-top:0}
+.material a{
+ color:#4338ca;
+ font-weight:bold;
+ text-decoration:none;
+}
+.material a:hover{text-decoration:underline}
+.status{color:#64748b;font-size:13px}
+footer{text-align:center;padding:25px;color:#64748b}
+@media(max-width:450px){
+ .chapter{align-items:flex-start}
+ .chapter button{padding:9px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>📚 Study Notes Library</h1>
+ <p>Learn • Practice • Improve</p>
+</header>
+
+<main class="container">
+
+<!-- SUBJECT SECTION -->
+<section id="subjects">
+ <h2>📖 Select Your Subject</h2>
+ <div class="grid">
+
+  <div class="card" onclick="openSubject('Mathematics')">
+   <div class="emoji">📐</div>
+   <h3>Mathematics</h3>
+  </div>
+
+  <div class="card" onclick="openSubject('Science')">
+   <div class="emoji">🔬</div>
+   <h3>Science</h3>
+  </div>
+
+  <div class="card" onclick="openSubject('English')">
+   <div class="emoji">📘</div>
+   <h3>English</h3>
+  </div>
+
+  <div class="card" onclick="openSubject('Hindi')">
+   <div class="emoji">📝</div>
+   <h3>Hindi</h3>
+  </div>
+
+  <div class="card" onclick="openSubject('Sanskrit')">
+   <div class="emoji">📜</div>
+   <h3>Sanskrit</h3>
+  </div>
+
+  <div class="card" onclick="openSubject('Social Science')">
+   <div class="emoji">🌍</div>
+   <h3>Social Science</h3>
+  </div>
+
+ </div>
+</section>
+
+<!-- COMING SOON -->
+<section id="coming" class="hidden">
+ <button class="back" onclick="goHome()">← Back to Subjects</button>
+ <h2 id="comingTitle"></h2>
+ <div class="material">
+  <h3>🚧 Coming Soon</h3>
+  <p>Chapter-wise notes, worksheets and questions will be added soon.</p>
+ </div>
+</section>
+
+<!-- BOOK SECTION -->
+<section id="books" class="hidden">
+ <button class="back" onclick="goHome()">← Back to Subjects</button>
+ <h2>🌍 Social Science</h2>
+
+ <div class="grid">
+  <div class="card" onclick="showChapters(1)">
+   <div class="emoji">📕</div>
+   <h3>Part One</h3>
+  </div>
+
+  <div class="card" onclick="showChapters(2)">
+   <div class="emoji">📗</div>
+   <h3>Part Two</h3>
+  </div>
+ </div>
+</section>
+
+<!-- CHAPTER SECTION -->
+<section id="chapters" class="hidden">
+ <button class="back" onclick="backToBooks()">← Back to Books</button>
+ <h2 id="partTitle"></h2>
+ <div id="chapterList"></div>
+</section>
+
+<!-- MATERIAL SECTION -->
+<section id="materials" class="hidden">
+ <button class="back" onclick="backToChapters()">← Back to Chapters</button>
+ <h2 id="chapterTitle"></h2>
+
+ <div class="material">
+  <h3>📖 Study Notes</h3>
+  <p>Find Social Science study notes from the source website.</p>
+  <a href="https://ictsciencerekha.blogspot.com/2023/12/class-ix-social-science.html?m=1" target="_blank" rel="noopener">Open Study Notes ↗</a>
+ </div>
+
+ <div class="material">
+  <h3>📄 Worksheets</h3>
+  <p class="status">Chapter-wise verified worksheet links will be added here.</p>
+  <span>Not available yet</span>
+ </div>
+
+ <div class="material">
+  <h3>❓ NCERT Questions</h3>
+  <p class="status">Chapter-wise verified NCERT question links will be added here.</p>
+  <span>Not available yet</span>
+ </div>
+
+ <div class="material">
+  <h3>⭐ Important Questions</h3>
+  <p class="status">Chapter-wise verified important question links will be added here.</p>
+  <span>Not available yet</span>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ © 2026 ZeroVex Study Notes
+</footer>
+
+<script>
+const partOne = [
+ "Understanding Society",
+ "Shaping of Earth's Surface",
+ "Atmosphere and Climate",
+ "Early Human and Beginning of Civilization",
+ "State and Society c. 1000 CE",
+ "Democracy",
+ "Election",
+ "Building Blocks in Economics: The Problem of Choice",
+ "The Price Puzzle: What Drives the Market?"
+];
+
+const partTwo = [
+ "Ocean and Life",
+ "Life on Earth",
+ "Resistance and Resilience (1000–1700 CE)",
+ "Governments and Public Policy",
+ "Managing Your Personal Finances",
+ "From Ideas to Startup"
+];
+
+let currentPart = 1;
+
+function hideAll(){
+ ["subjects","coming","books","chapters","materials"].forEach(id=>{
+  document.getElementById(id).classList.add("hidden");
+ });
+}
+
+function openSubject(subject){
+ hideAll();
+
+ if(subject === "Social Science"){
+  document.getElementById("books").classList.remove("hidden");
+ }else{
+  document.getElementById("comingTitle").textContent=subject;
+  document.getElementById("coming").classList.remove("hidden");
+ }
+}
+
+function goHome(){
+ hideAll();
+ document.getElementById("subjects").classList.remove("hidden");
+}
+
+function showChapters(part){
+ currentPart=part;
+ hideAll();
+
+ document.getElementById("chapters").classList.remove("hidden");
+
+ const list=part===1?partOne:partTwo;
+
+ document.getElementById("partTitle").textContent=
+ part===1?"Part One – Chapters":"Part Two – Chapters";
+
+ const box=document.getElementById("chapterList");
+ box.innerHTML="";
+
+ list.forEach((name,index)=>{
+  const div=document.createElement("div");
+  div.className="chapter";
+
+  const title=document.createElement("strong");
+  title.textContent="Chapter "+(index+1)+": "+name;
+
+  const btn=document.createElement("button");
+  btn.textContent="Open";
+  btn.onclick=()=>openMaterials(name);
+
+  div.appendChild(title);
+  div.appendChild(btn);
+  box.appendChild(div);
+ });
+}
+
+function openMaterials(name){
+ hideAll();
+ document.getElementById("materials").classList.remove("hidden");
+ document.getElementById("chapterTitle").textContent=name;
+}
+
+function backToBooks(){
+ hideAll();
+ document.getElementById("books").classList.remove("hidden");
+}
+
+function backToChapters(){
+ showChapters(currentPart);
+}
+</script>
+
+</body>
+</html>
