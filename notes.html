@@ -1,0 +1,338 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZeroVex Study Notes</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:#f1f5ff;
+  color:#172554;
+}
+header{
+  background:linear-gradient(130deg,#101d4e,#5145d8);
+  color:white;text-align:center;padding:30px 15px;
+}
+header h1{font-size:29px;margin-bottom:8px}
+header p{color:#dbeafe}
+.container{max-width:1050px;margin:auto;padding:18px}
+.notice{
+  background:#fff7df;border:1px solid #f3d58a;
+  padding:13px;border-radius:10px;margin:15px 0;
+  color:#704d00;font-size:13px;line-height:1.5;
+}
+.subjects{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:10px;margin:20px 0;
+}
+.subject-btn{
+  border:0;border-radius:10px;padding:14px 7px;
+  background:white;color:#243b83;font-weight:bold;
+  cursor:pointer;box-shadow:0 2px 8px #00000012;
+}
+.subject-btn.active{background:#4338ca;color:white}
+.subject-section{display:none}
+.subject-section.active{display:block}
+.subject-heading{
+  background:#dce6ff;padding:17px;border-radius:12px;
+  margin:18px 0 14px;
+}
+.part-heading{
+  background:#e5eaff;padding:12px;border-radius:9px;
+  margin:20px 0 12px;border-left:5px solid #5145d8;
+}
+.chapter{
+  background:white;border-radius:12px;padding:16px;
+  margin-bottom:13px;box-shadow:0 3px 10px #0000000d;
+}
+.chapter h3{font-size:16px;margin-bottom:12px;line-height:1.4}
+.resources{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:9px;
+}
+.resource{
+  display:block;text-align:center;padding:12px 5px;
+  border-radius:9px;text-decoration:none;font-size:13px;
+  font-weight:bold;line-height:1.4;
+}
+.available{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.soon{background:#f1f5f9;color:#64748b;border:1px solid #cbd5e1}
+.old{background:#fff1dc;color:#8a4b08;border:1px solid #f4c98a}
+.small-note{font-size:11px;color:#64748b;margin-top:9px;line-height:1.4}
+footer{
+  background:#101d4e;color:white;text-align:center;
+  padding:23px 12px;margin-top:30px;font-size:13px;
+}
+@media(max-width:600px){
+  .subjects{grid-template-columns:repeat(2,1fr)}
+  header h1{font-size:24px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ZERO VEX STUDY NOTES</h1>
+  <p>Class 9 • All Subjects • Study Material</p>
+</header>
+
+<div class="container">
+
+<div class="notice">
+  <b>Important:</b> Only verified PDF links are clickable.
+  If a correct chapter-wise PDF is not verified, it will show
+  <b>Coming Soon</b>. Orange links are from ICT's older collection
+  and may not match the 2026–27 textbook.
+</div>
+
+<div class="subjects" id="subjectButtons"></div>
+<div id="subjectContent"></div>
+
+</div>
+
+<footer>
+  <h3>ZERO VEX STUDY NOTES</h3>
+  <p>Study Smart • Practice Daily • Improve Every Day</p>
+  <p style="margin-top:9px">© 2026 ZeroVex</p>
+</footer>
+
+<script>
+
+/* ---------------- RESOURCE LABELS ---------------- */
+
+const resourceTypes = [
+  {key:"notes",name:"📘 Study Notes"},
+  {key:"worksheets",name:"📝 Worksheets"},
+  {key:"ncert",name:"📚 NCERT Solutions"},
+  {key:"important",name:"⭐ Important Questions"}
+];
+
+/* ---------------- SOCIAL SCIENCE ---------------- */
+
+const sstPartOne = [
+"Understanding Society",
+"Shaping of Earth's Surface",
+"Atmosphere and Climate",
+"Early Human and Beginning of Civilization",
+"State and Society c. 1000 CE",
+"Democracy",
+"Election",
+"Building Blocks in Economics: The Problem of Choice",
+"The Price Puzzle: What Drives the Market?"
+];
+
+const sstPartTwo = [
+"Ocean and Life",
+"Life on Earth",
+"Resistance and Resilience (1000–1700 CE)",
+"Governments and Public Policy",
+"Managing Your Personal Finances",
+"From Ideas to Startup"
+];
+
+/* Older ICT Social Science worksheet links.
+   These are kept separate from verified 2026–27 resources. */
+
+const oldSSTWorksheets = {
+  "Part One": {
+    2:"https://drive.google.com/file/d/12aKjWDRICy-D80pmmiRL1VRm9LHeWkOj/preview",
+    3:"https://drive.google.com/file/d/1a7YkGZEqz5HFQ5sx-OGYNtk8qBRFm4rT/preview",
+    4:"https://drive.google.com/file/d/1AMkwe7qAU6YPgP2a_iZTjQzBEFvI15fW/preview",
+    5:"https://drive.google.com/file/d/1SwIjV98skjCsf2BFeWzMBKi7wRd76dpq/preview",
+    6:"https://drive.google.com/file/d/1jhefEAFNU3_ld0Tt1wmieVxGTQOJztpw/preview",
+    7:"https://drive.google.com/file/d/1FT__xVWH5TvLGNyB4yMOvhUXA_BPW0-n/preview",
+    8:"https://drive.google.com/file/d/1cl5wWB04VGR4L32hOQazE6XBRqGCzo9P/preview",
+    9:"https://drive.google.com/file/d/1efZ4XrMVwYnFHoj05QaNwH5oiLXAmr7r/preview"
+  },
+  "Part Two": {
+    1:"https://drive.google.com/file/d/1PDsc7ilKH3a7fCGvlq7OyhQHMOfKbjSd/preview",
+    2:"https://drive.google.com/file/d/1dAB57zCon5FTkbx7Ftqx63TV4YSD4riC/preview",
+    3:"https://drive.google.com/file/d/11oceaEznDS2B66Htg6QUmizuUl1HrcDf/preview",
+    4:"https://drive.google.com/file/d/1AhHzfa1ZZwJl-R1FitDzhH-LOKf-WW2H/preview",
+    5:"https://drive.google.com/file/d/10u-XFaMm8_UZLZChbnJex3MREUF95Qw0/preview"
+  }
+};
+
+/* ---------------- SUBJECT CHAPTERS ---------------- */
+
+/* Chapter names not yet confirmed from the user's current
+   textbook are shown as numbered chapters, not guessed titles. */
+
+const subjects = [
+  {
+    id:"sst",
+    name:"Social Science",
+    parts:[
+      {name:"Part One",chapters:sstPartOne,oldKey:"Part One"},
+      {name:"Part Two",chapters:sstPartTwo,oldKey:"Part Two"}
+    ]
+  },
+  {
+    id:"science",
+    name:"Science",
+    chapters:Array.from({length:13},(_,i)=>"Chapter "+(i+1))
+  },
+  {
+    id:"math",
+    name:"Mathematics",
+    chapters:[
+      "Ordering Yourself / Use of Coordinate",
+      "Introduction to Linear Polynomials",
+      "The World of Numbers",
+      "Exploring Algebra and Identities",
+      "I Am Up and Down and Round and Round",
+      "Measuring Space, Perimeter and Area",
+      "Mathematics of Probability / Introduction to Probability"
+    ]
+  },
+  {
+    id:"english",
+    name:"English",
+    chapters:Array.from({length:12},(_,i)=>"Chapter "+(i+1))
+  },
+  {
+    id:"hindi",
+    name:"Hindi",
+    chapters:Array.from({length:12},(_,i)=>"Chapter "+(i+1))
+  },
+  {
+    id:"sanskrit",
+    name:"Sanskrit",
+    chapters:Array.from({length:10},(_,i)=>"Chapter "+(i+1))
+  }
+];
+
+/* ---------------- CREATE RESOURCE BUTTON ---------------- */
+
+function makeResource(type, url, isOld=false){
+  const a=document.createElement("a");
+  a.className="resource";
+
+  if(url){
+    a.href=url;
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+    a.classList.add(isOld?"old":"available");
+    a.textContent=type.name+(isOld?" • Older PDF":" • Open PDF");
+  }else{
+    a.classList.add("soon");
+    a.textContent=type.name+" • Coming Soon";
+    a.setAttribute("aria-disabled","true");
+  }
+
+  return a;
+}
+
+/* ---------------- CREATE CHAPTER CARD ---------------- */
+
+function makeChapterCard(chapter,index,oldWorksheetUrl=null){
+  const card=document.createElement("div");
+  card.className="chapter";
+
+  const h=document.createElement("h3");
+  h.textContent="Chapter "+(index+1)+": "+chapter;
+  card.appendChild(h);
+
+  const grid=document.createElement("div");
+  grid.className="resources";
+
+  resourceTypes.forEach(type=>{
+    let url=null;
+    let isOld=false;
+
+    if(type.key==="worksheets" && oldWorksheetUrl){
+      url=oldWorksheetUrl;
+      isOld=true;
+    }
+
+    grid.appendChild(makeResource(type,url,isOld));
+  });
+
+  card.appendChild(grid);
+
+  if(oldWorksheetUrl){
+    const note=document.createElement("p");
+    note.className="small-note";
+    note.textContent=
+      "ICT Science Rekha older worksheet collection. Check the PDF chapter and syllabus before using it for the 2026–27 textbook.";
+    card.appendChild(note);
+  }
+
+  return card;
+}
+
+/* ---------------- DISPLAY SUBJECT ---------------- */
+
+function renderSubject(subject){
+  const section=document.createElement("section");
+  section.className="subject-section";
+  section.id="section-"+subject.id;
+
+  const heading=document.createElement("div");
+  heading.className="subject-heading";
+
+  const title=document.createElement("h2");
+  title.textContent=subject.name;
+
+  const sub=document.createElement("p");
+  sub.textContent="Class 9 • Select your chapter and resource";
+
+  heading.append(title,sub);
+  section.appendChild(heading);
+
+  if(subject.parts){
+    subject.parts.forEach(part=>{
+      const ph=document.createElement("div");
+      ph.className="part-heading";
+      ph.innerHTML="<h3>"+part.name+"</h3>";
+      section.appendChild(ph);
+
+      part.chapters.forEach((chapter,index)=>{
+        const oldLink=oldSSTWorksheets[part.oldKey][index+1] || null;
+        section.appendChild(makeChapterCard(chapter,index,oldLink));
+      });
+    });
+  }else{
+    subject.chapters.forEach((chapter,index)=>{
+      section.appendChild(makeChapterCard(chapter,index));
+    });
+  }
+
+  return section;
+}
+
+/* ---------------- SUBJECT TABS ---------------- */
+
+const buttons=document.getElementById("subjectButtons");
+const content=document.getElementById("subjectContent");
+
+subjects.forEach((subject,index)=>{
+  const button=document.createElement("button");
+  button.className="subject-btn"+(index===0?" active":"");
+  button.textContent=subject.name;
+
+  button.addEventListener("click",()=>{
+    document.querySelectorAll(".subject-btn").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".subject-section").forEach(s=>s.classList.remove("active"));
+
+    button.classList.add("active");
+    document.getElementById("section-"+subject.id).classList.add("active");
+
+    window.scrollTo({top:0,behavior:"smooth"});
+  });
+
+  buttons.appendChild(button);
+
+  const section=renderSubject(subject);
+  if(index===0) section.classList.add("active");
+  content.appendChild(section);
+});
+
+</script>
+
+</body>
+</html>
